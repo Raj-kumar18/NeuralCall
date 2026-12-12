@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice Fraud Loss Calculator · a NeuroCall concept</title>
+<meta name="description" content="Estimate what a cloned voice could cost your business, where it can get in, and how much NeuroCall could save. A student concept for The Next Bet × Neural Defend.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+        <defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#6416ff"/></linearGradient></defs>
+        <rect width="32" height="32" rx="8" fill="url(#mg)"/>
+        <rect x="7" y="12" width="3" height="8" rx="1.5" fill="#fff"/>
+        <rect x="12" y="8" width="3" height="16" rx="1.5" fill="#fff"/>
+        <rect x="17" y="5" width="3" height="22" rx="1.5" fill="#fff"/>
+        <rect x="22" y="10" width="3" height="12" rx="1.5" fill="#fff"/>
+      </svg>
+      <span><b>Voice Fraud</b> Loss Calculator</span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#check">Check my business</a>
+      <a href="#method">How it works</a>
+      <a href="../">Animated site</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="https://neuraldefend.com/book-a-demo" target="_blank" rel="noopener">Book a NeuroCall evaluation</a>
+  </div>
+</header>
+
+<main>
+
+  <!-- ===== View 1: tell us about your business ===== -->
+  <div id="view-form">
+
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow">Voice fraud loss calculator</p>
+        <h1>What could one <em>cloned voice</em> cost your business?</h1>
+        <p class="lead">Tell us how your phone lines work. We show where a cloned voice can get in, what it could cost you in a year, and how much NeuroCall could save.</p>
+        <div class="hero-actions">
+          <a class="btn btn-dark btn-lg" href="#check">Start the two-minute check</a>
+          <a class="btn-link" href="#method">See how we calculate →</a>
+        </div>
+        <div class="chips">
+          <span class="chip"><i></i>Runs in your browser. Your inputs never leave it.</span>
+          <span class="chip">Voice-channel fraud only</span>
+          <span class="chip">Every number is editable</span>
+          <span class="chip">Student concept · not an official Neural Defend tool</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="check" class="section check">
+      <div class="wrap">
+        <p class="eyebrow">Two-minute check</p>
+        <h2>Tell us how your phone lines work.</h2>
+        <p class="lead">Defaults are editable, and every number is explained under the result.</p>
+
+        <form id="form" class="form" autocomplete="off" novalidate>
+
+          <div class="panel">
+            <div class="panel-head"><span class="num">01</span>Your business</div>
+            <div class="panel-body grid-2">
+              <div class="field span-2">
+                <label for="desc">Describe it in a sentence <span class="opt-tag">optional</span></label>
+                <textarea id="desc" rows="2" placeholder="e.g. We are a mid-size NBFC. Customers call our care line, about 20,000 calls a day, to change details and ask for loan top-ups."></textarea>
+                <p class="hint"><button type="button" class="btn-link" id="quickfill">Auto-fill from my description</button> It matches keywords to a typical setup; adjust anything below. <span id="qf-note"></span></p>
+              </div>
+              <div class="field">
+                <label for="industry">Industry</label>
+                <select id="industry"></select>
+              </div>
+              <div class="field">
+                <label for="calls">Calls a day to your care or help-desk lines</label>
+                <input id="calls" type="number" min="0" step="100" value="20000">
+              </div>
+              <div class="field span-2">
+                <label for="risk">Money at risk if one takeover succeeds (₹)</label>
+                <input id="risk" type="number" min="0" step="1000" value="385000">
+                <p class="hint">Default ₹3.85 lakh is RBI’s FY 2024-25 average for card and internet frauds of ₹1 lakh and above. Use your own figure if you have one.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><span class="num">02</span>What can a caller get done by phone?</div>
+            <div class="opts" id="actions"></div>
+            <p class="err" id="actions-err" hidden>Pick at least one thing a caller can do by phone.</p>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><span class="num">03</span>How do you verify callers today?</div>
+            <div class="opts" id="verify"></div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-lg">Analyse my exposure</button>
+            <button type="button" class="btn-link" id="example">Load an example (mid-size bank)</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="method" class="section alt">
+      <div class="wrap">
+        <p class="eyebrow">How it works</p>
+        <h2>A simple model. Every assumption on the table.</h2>
+
+        <div class="steps">
+          <div class="step"><span>01</span><h4>You describe the phone channel</h4><p>What a caller can get done, how you verify them, how many calls you take, and what one takeover puts at risk.</p></div>
+          <div class="step"><span>02</span><h4>We map it to how cloned-voice attacks work</h4><p>Our rules, informed by Neural Defend’s public guidance on voice-cloning attacks and AI callers, find the loopholes that fit your setup.</p></div>
+          <div class="step"><span>03</span><h4>We turn it into rupees you can challenge</h4><p>Expected loss today, expected loss with NeuroCall, and the highest price at which it still pays for itself. Change any assumption and the result moves.</p></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ===== View 2: short loading screen ===== -->
+  <section id="view-loading" class="loading" hidden role="status" aria-live="polite">
+    <div class="wrap">
+      <div class="load-card">
+        <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <h2>Analysing your phone channel…</h2>
+        <ul class="load-steps">
+          <li>Reading what callers can do by phone</li>
+          <li>Checking your caller verification against cloned-voice attacks</li>
+          <li>Estimating the loss and what NeuroCall could save</li>
+        </ul>
+        <div class="load-bar" aria-hidden="true"><i></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== View 3: your result, in points ===== -->
+  <section id="results" class="results" hidden>
+    <div class="wrap">
+
+      <p class="print-only" id="print-meta"></p>
+
+      <div class="res-top no-print">
+        <button type="button" class="btn-link" id="edit">← Change my answers</button>
+        <button type="button" class="btn btn-dark" id="print">Download report (PDF)</button>
+      </div>
+
+      <h2 id="res-h" tabindex="-1">Your result</h2>
+      <p class="res-for" id="res-for"></p>
+
+      <div class="instrument">
+        <div class="ins-head">
+          <span>What a cloned voice could cost you · per year</span>
+          <div class="seg" role="radiogroup" aria-label="How often attempts happen">
+            <label><input type="radio" name="scenario" value="cautious"><span>Cautious</span></label>
+            <label><input type="radio" name="scenario" value="likely" checked><span>Likely</span></label>
+            <label><input type="radio" name="scenario" value="aggressive"><span>Aggressive</span></label>
+          </div>
+        </div>
+        <div id="valuePanel"></div>
+      </div>
+
+      <details class="fold assump" id="assumptions">
+        <summary><span class="sum"><b>Adjust the assumptions</b><small>Catch rate, handling cost, false alarms, price. The result updates live.</small></span></summary>
+        <div class="fold-body assump-grid">
+          <div class="field">
+            <label for="catch">Catch rate with NeuroCall: <output id="catch-out">60%</output></label>
+            <input id="catch" type="range" min="30" max="95" step="5" value="60">
+            <p class="hint">Share of cloned-voice attempts flagged in time and acted on. Neural Defend publishes no phone-call accuracy figure, so confirm this in a pilot on your own recordings.</p>
+          </div>
+          <div class="field">
+            <label for="handling">Handling cost per incident (₹)</label>
+            <input id="handling" type="number" min="0" step="500" value="10000">
+            <p class="hint">Investigation and clean-up: 16 analyst hours at ₹600.</p>
+          </div>
+          <div class="field">
+            <label for="known">Your own count of voice-fraud incidents last year <span class="opt-tag">optional</span></label>
+            <input id="known" type="number" min="0" step="1" placeholder="e.g. 12">
+            <p class="hint">If you know it, it replaces our attempt-rate scenario.</p>
+          </div>
+          <div class="field">
+            <label for="fp">False alarms: % of calls flagged wrongly</label>
+            <input id="fp" type="number" min="0" max="5" step="0.05" value="0.1">
+            <p class="hint">Each one costs an extra check.</p>
+          </div>
+          <div class="field">
+            <label for="fpcost">Cost of one extra check (₹)</label>
+            <input id="fpcost" type="number" min="0" step="5" value="25">
+          </div>
+          <div class="field">
+            <label for="price">NeuroCall annual price (₹) <span class="opt-tag">optional</span></label>
+            <input id="price" type="number" min="0" step="10000" placeholder="Leave empty if unknown">
+            <p class="hint">Pricing is not public. Add a quote to see payback.</p>
+          </div>
+        </div>
+      </details>
+
+      <div class="card">
+        <h3>Key points</h3>
+        <ul class="points" id="points"></ul>
+      </div>
+
+      <div class="card">
+        <h3>Where a cloned voice can get in <span class="tag">Rule-based · runs on your device</span></h3>
+        <ol class="loops" id="loops"></ol>
+        <p class="notcov"><b>Not covered by NeuroCall:</b> executive approvals by phone, phishing and OTP scams, deepfaked KYC selfies and documents (NeuroVerify’s job), and any fraud with no voice call.</p>
+      </div>
+
+      <details class="fold math">
+        <summary><span class="sum"><b>How we calculated, with your numbers</b></span></summary>
+        <div class="fold-body"><ol id="math"></ol></div>
+      </details>
+
+      <details class="fold defaults">
+        <summary><span class="sum"><b>Where the defaults come from</b><small>Sources and our assumptions</small></span></summary>
+        <div class="fold-body">
+          <ul>
+            <li><b>Money at risk, ₹3.85 lakh.</b> RBI Annual Report 2024-25, Table VI.3: ₹520 crore across 13,516 card and internet frauds of ₹1 lakh and above (amount involved, before recoveries; not a per-victim loss in a voice attack). A bank-wide average used as a proxy; replace it with your own figure.</li>
+            <li><b>Handling cost, ₹10,000.</b> Our assumption: 16 analyst hours at ₹600 an hour.</li>
+            <li><b>Attempt rate.</b> No public figure exists for targeted cloned-voice takeover attempts per call. Our three scenarios (1 in 500,000, 1 in 200,000 and 1 in 66,667 calls) are assumptions. Replace them with your fraud team’s count, or find the real rate with a pilot on your own recordings.</li>
+            <li><b>Chance an attempt gets through.</b> Our heuristic: 60% if you rely on knowledge questions and the agent’s ear, reduced by out-of-band checks such as OTP, callback and step-up. Neural Defend’s guidance calls controls placed at the request, such as mandatory callback and dual approval, the most reliable defence.</li>
+            <li><b>Catch rate, 60%.</b> Our assumption. Neural Defend publishes no phone-call accuracy figure for NeuroCall, so confirm it in an evaluation.</li>
+          </ul>
+        </div>
+      </details>
+
+      <div class="cta-band no-print">
+        <div>
+          <h3>Test it on your own calls.</h3>
+          <p>Send Neural Defend a week of your call recordings, including the ones you know were fake, and see what NeuroCall finds.</p>
+        </div>
+        <a class="btn btn-light btn-lg" href="https://neuraldefend.com/book-a-demo" target="_blank" rel="noopener">Request a NeuroCall evaluation</a>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap cols">
+    <div>
+      <h4>About this page</h4>
+      <p>A student concept built for The Next Bet × Neural Defend. It is not an official Neural Defend tool, and the estimates are illustrative. “Neural Defend” and “NeuroCall” belong to Neural Defend; the visual style follows neuraldefend.com. Nothing you enter leaves your browser.</p>
+    </div>
+    <div>
+      <h4>Sources</h4>
+      <ul>
+        <li>RBI Annual Report 2024-25, via Business Standard (30 May 2025)</li>
+        <li>RBI circular RBI/2017-18/15 (6 Jul 2017) on customers’ liability</li>
+        <li>McAfee, “The Artificial Imposter” (2023)</li>
+        <li>Neural Defend: “Voice Cloning Attacks” and “Detecting AI Callers in Contact Centres”; NeuroCall product page</li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
