@@ -16,17 +16,16 @@ export default function Footer() {
         <p className="eyebrow" data-reveal><b>08</b> The next step</p>
         <h2 className="display foot-h" data-split>Test it on <em>one queue.</em></h2>
         <p className="lead" data-reveal>
-          Our proposal: send Neural Defend a week of your call recordings, including the ones you know were fake, and see what NeuroCall finds. Fifteen minutes to set it up.
+          Our proposal: send Neural Defend a week of your call recordings, including the ones you know were fake, and see what NeuroCall finds.
         </p>
         <div className="foot-cta" data-reveal>
           <Button href="https://neuraldefend.com/book-a-demo">Request a NeuroCall evaluation</Button>
-          <Button href="./lite/" variant="ghost" arrow={false}>Light version, no animation</Button>
         </div>
 
         <div className="foot-cols" data-reveal>
           <div>
             <h4>About this page</h4>
-            <p>A student concept built for The Next Bet × Neural Defend at upGrad School of Technology. It is not an official Neural Defend product. “Neural Defend” and “NeuroCall” belong to Neural Defend. The call simulator is scripted: no real audio is analysed, and every name and number in it is made up. Nothing you type here leaves your browser.</p>
+            <p>Built for The Next Bet × Neural Defend at upGrad School of Technology. This is independent work, not an official Neural Defend product. “Neural Defend” and “NeuroCall” belong to Neural Defend. The call simulator is scripted: no real audio is analysed, and every name and number in it is made up. Nothing you type here leaves your browser.</p>
           </div>
           <div>
             <h4>Sources</h4>
@@ -41,7 +40,7 @@ export default function Footer() {
         </div>
 
         <div className="foot-base">
-          <span>© 2026 One Call · student concept</span>
+          <span>© 2026 One Call</span>
           <span>Illustrative estimates. Not financial advice.</span>
         </div>
       </div>

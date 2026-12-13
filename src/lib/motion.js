@@ -46,12 +46,6 @@ export function scrollToEl(el, opts = {}) {
   }
 }
 
-let refreshTimer;
-export function refreshSoon(ms = 160) {
-  clearTimeout(refreshTimer);
-  refreshTimer = setTimeout(() => ScrollTrigger.refresh(), ms);
-}
-
 /* ---------- scroll reveals ----------
    [data-split]  -> headline lines slide up from a mask
    [data-reveal] -> block fades up

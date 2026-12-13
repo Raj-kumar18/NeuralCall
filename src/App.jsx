@@ -56,7 +56,6 @@ export default function App() {
   return (
     <>
       {loading && !reduceMotion() && <Preloader onReveal={onReveal} onDone={onDone} />}
-      <div className="grain" aria-hidden="true" />
       <Cursor />
       <Nav ready={ready} />
       <main>

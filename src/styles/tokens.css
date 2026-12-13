@@ -2,14 +2,12 @@
 :root {
   --bg: #06070b;
   --bg2: #0a0c13;
-  --bg3: #10131c;
   --text: #f4f2ec;
   --muted: #a0a6ba;
   --faint: #6b7287;
   --line: rgba(255, 255, 255, 0.11);
   --line2: rgba(255, 255, 255, 0.06);
   --glass: rgba(255, 255, 255, 0.04);
-  --blue: #3b82f6;
   --violet: #7c4dff;
   --indigo: #6416ff;
   --lilac: #b9a0ff;
@@ -17,7 +15,6 @@
   --warn: #ffb547;
   --safe: #3ee6a8;
   --paper: #efece3;
-  --paper2: #e4e0d4;
   --ink: #0b0c12;
   --grad: linear-gradient(115deg, #4f8dff 0%, #7c4dff 52%, #c2a8ff 100%);
   --serif: 'Instrument Serif', 'Inter Variable', Georgia, 'Times New Roman', serif;
@@ -60,8 +57,6 @@ input, select, textarea { font: inherit; color: inherit; }
 ::selection { background: rgba(124, 77, 255, 0.55); color: #fff; }
 
 :focus-visible { outline: 2px solid var(--lilac); outline-offset: 3px; border-radius: 6px; }
-
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .wrap { width: min(100% - 2 * var(--pad), var(--max)); margin-inline: auto; }
 

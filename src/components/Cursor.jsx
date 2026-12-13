@@ -1,7 +1,9 @@
 import { useEffect, useRef } from 'react';
 import { gsap, reduceMotion } from '../lib/motion.js';
 
-/* A soft ring that trails the pointer and grows over anything clickable. Desktop only. */
+/* A soft ring that trails the pointer and swells over anything clickable. Desktop only.
+   It is drawn in plain white (ink on the paper-coloured cost section), with no blend mode,
+   so it never changes the colour of what is under it. */
 export default function Cursor() {
   const ring = useRef(null);
   const dot = useRef(null);
@@ -26,8 +28,12 @@ export default function Cursor() {
       rx(e.clientX); ry(e.clientY); dx(e.clientX); dy(e.clientY);
     };
     const over = (e) => {
-      const hot = e.target.closest && e.target.closest('a, button, summary, label, input, select, textarea, [data-cursor]');
-      r.classList.toggle('is-hot', !!hot);
+      const t = e.target;
+      if (!t || !t.closest) return;
+      r.classList.toggle('is-hot', !!t.closest('a, button, summary, label, input, select, textarea, [data-cursor]'));
+      const ink = !!t.closest('.cost');
+      r.classList.toggle('is-ink', ink);
+      d.classList.toggle('is-ink', ink);
     };
     const leave = () => gsap.to([r, d], { opacity: 0, duration: 0.3 });
     const enter = () => { if (seen) gsap.to([r, d], { opacity: 1, duration: 0.3 }); };

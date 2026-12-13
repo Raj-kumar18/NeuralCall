@@ -1,7 +1,7 @@
 /* Voice Fraud Loss Calculator
    Visual style follows neuraldefend.com: Inter, white and paper surfaces, near-black ink,
    violet-to-blue gradient buttons, lavender selected rows and navy "instrument" panels.
-   Student concept for The Next Bet x Neural Defend. Not an official Neural Defend product. */
+   Built for The Next Bet x Neural Defend. Not an official Neural Defend product. */
 
 :root{
   --ink:#0b0c0d; --text:#202124; --muted:#62656a; --line:#dedfe4; --paper:#f8f8f5;

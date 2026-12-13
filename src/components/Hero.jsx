@@ -52,10 +52,6 @@ export default function Hero({ ready }) {
       </div>
 
       <div className="hero-in wrap">
-        <p className="pill" data-hero>
-          <i /> Student concept · The Next Bet × Neural Defend · not an official Neural Defend tool
-        </p>
-
         <h1 className="display hero-h1" aria-label="One call. ₹3.95 lakh.">
           <span className="hl" aria-hidden="true"><span className="hl-in">One call.</span></span>
           <span className="hl" aria-hidden="true"><span className="hl-in"><em>₹3.95 lakh.</em></span></span>

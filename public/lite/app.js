@@ -1,5 +1,5 @@
 /* Voice Fraud Loss Calculator: model, loophole rules and rendering.
-   Student concept for The Next Bet x Neural Defend. Runs entirely in the browser.
+   Built for The Next Bet x Neural Defend. Runs entirely in the browser.
    The "analysis" is rule-based and transparent. Nothing is sent anywhere. */
 (() => {
 'use strict';
@@ -433,7 +433,7 @@ function init() {
   window.addEventListener('beforeprint', () => {
     const when = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
     $('#print-meta').textContent = 'Voice Fraud Loss Calculator · illustrative estimate generated on ' + when +
-      ' · student concept for The Next Bet × Neural Defend, not an official Neural Defend product';
+      ' · built for The Next Bet × Neural Defend, not an official Neural Defend product';
     opened = $$('#results details').map(d => [d, d.open]);
     opened.forEach(x => { x[0].open = true; });
   });

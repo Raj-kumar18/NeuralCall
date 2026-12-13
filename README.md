@@ -3,10 +3,10 @@
 A scroll-driven microsite for **NeuroCall** (Neural Defend's live voice-clone detection), built for
 **The Next Bet × Neural Defend, Round 3** at upGrad School of Technology.
 
-> Student concept. Not an official Neural Defend product. "Neural Defend" and "NeuroCall" belong to Neural Defend.
+> Built for The Next Bet × Neural Defend. Independent work, not an official Neural Defend product. "Neural Defend" and "NeuroCall" belong to Neural Defend.
 
 **Live site:** https://raj-kumar18.github.io/NeuralCall/  
-**Light version (no animation):** https://raj-kumar18.github.io/NeuralCall/lite/
+**No-animation fallback:** https://raj-kumar18.github.io/NeuralCall/lite/ (not linked from the page; shown if the animated site fails)
 
 ## The pitch in four lines
 

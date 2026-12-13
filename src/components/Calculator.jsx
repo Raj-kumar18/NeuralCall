@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import Button from './Button.jsx';
 import CountUp from './CountUp.jsx';
 import useReveal from '../lib/useReveal.js';
-import { gsap, scrollToEl, reduceMotion } from '../lib/motion.js';
+import { scrollToEl, reduceMotion } from '../lib/motion.js';
 import {
   ACTIONS, VERIFY, INDUSTRIES, SCENARIOS, FIT,
   defaultForm, presetActions, presetVerify, readProfile, anyAction, model, findLoopholes, scoreLabel, quickFill, EXAMPLE_TEXT,

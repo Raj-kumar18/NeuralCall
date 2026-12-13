@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { gsap, ScrollTrigger, useGSAP } from '../lib/motion.js';
+import { gsap, useGSAP } from '../lib/motion.js';
 import useReveal from '../lib/useReveal.js';
 
 const STEPS = [
