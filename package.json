@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "One Call: a scroll-driven microsite with a fake-call simulator and a loss calculator for NeuroCall. Student concept for The Next Bet x Neural Defend.",
+  "description": "One Call: a scroll-driven microsite with a fake-call simulator and a loss calculator for NeuroCall. Built for The Next Bet x Neural Defend.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

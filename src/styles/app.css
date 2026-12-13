@@ -244,6 +244,15 @@
 .foot-cols h4 { margin-bottom: 14px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint); }
 .foot-cols p, .foot-cols li { font-size: 13.5px; line-height: 1.65; color: var(--muted); }
 .foot-cols li + li { margin-top: 8px; }
+/* Sources: a fold, closed by default, so the footer stays quiet */
+.srcs > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 14px; width: fit-content; padding-bottom: 14px; }
+.srcs > summary::-webkit-details-marker { display: none; }
+.srcs > summary h4 { margin: 0; transition: color 0.3s; }
+.srcs > summary span { font-size: 12px; color: var(--faint); }
+.srcs > summary::after { content: '+'; font-size: 20px; line-height: 1; color: var(--muted); transition: transform 0.4s var(--ease); }
+.srcs[open] > summary::after { transform: rotate(45deg); }
+.srcs > summary:hover h4 { color: var(--muted); }
+@media (pointer: coarse) { .srcs > summary { min-height: 44px; padding-bottom: 0; margin-bottom: 6px; } }
 .foot-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 56px; font-size: 12px; color: var(--faint); }
 @media (max-width: 800px) { .foot-cols { grid-template-columns: 1fr; } }
 

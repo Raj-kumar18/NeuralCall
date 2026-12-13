@@ -5,8 +5,8 @@ A scroll-driven microsite for **NeuroCall** (Neural Defend's live voice-clone de
 
 > Built for The Next Bet × Neural Defend. Independent work, not an official Neural Defend product. "Neural Defend" and "NeuroCall" belong to Neural Defend.
 
-**Live site:** https://raj-kumar18.github.io/NeuralCall/  
-**No-animation fallback:** https://raj-kumar18.github.io/NeuralCall/lite/ (not linked from the page; shown if the animated site fails)
+**Live site:** https://YOUR-SITE.netlify.app (replace with the real link after the first deploy)  
+**No-animation fallback:** the same address plus `/lite/` (not linked from the page; shown if the animated site fails)
 
 ## The pitch in four lines
 
@@ -43,10 +43,19 @@ React 19, GSAP (ScrollTrigger, SplitText), Lenis smooth scroll, Vite. Fonts: Ins
 ```bash
 npm install
 npm run dev      # http://localhost:5173
-npm run build    # writes the site to docs/ (served by GitHub Pages: main branch, /docs folder)
+npm run build    # writes the site to docs/
 ```
 
-The animated site needs a web server (GitHub Pages, `npm run dev`, `npm run preview`); opening `docs/index.html` straight from disk will not run it. `docs/lite/index.html` works from disk.
+The animated site needs a web server (Netlify, `npm run dev`, `npm run preview`); opening `docs/index.html` straight from disk will not run it. `docs/lite/index.html` works from disk.
+
+## Host it on Netlify
+
+`netlify.toml` already holds the settings: build command `npm run build`, publish folder `docs`, Node 22.
+
+- **Fastest, no build on Netlify:** run `npm run build`, then drag the `docs/` folder onto https://app.netlify.com/drop.
+- **Connected to GitHub:** in Netlify choose Add new site, then Import an existing project, then pick this repository. Every push to `main` redeploys.
+
+When the first deploy is done, open the link on a phone with no login, then paste it under "Live site" above.
 
 ## Team
 
